@@ -16,6 +16,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 * CoSA - this repository. Follow the [install](https://github.com/Magdoll/CoSA/#install) directions.
 * [samtools](http://www.htslib.org/)
 * [bamtools](https://github.com/pezmaster31/bamtools)
+* [PyVCF](https://github.com/jamescasbon/PyVCF), optional, only if you need to convert json to vcf
 
 
 ***
@@ -105,6 +106,16 @@ juliet -c sarscov2.json \
 ```
 
 We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
+
+To convert the juliet json into VCF, use the CoSA script below (this requires [PyVCF](https://github.com/jamescasbon/PyVCF)):
+
+```
+juliet_json_to_vcf.py \
+      subsampled.minperc10.juliet.json \
+      sarscov2.json \
+      subsampled.minperc10.juliet.vcf
+```
+
 
 <a name="lofreq"/>
 
