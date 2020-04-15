@@ -24,6 +24,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 2. <a href="#demux">(if multiplexed) de-multiplex different patient samples</a>
 3. <a href="#trim">(optional) trim primers and downsample</a>
 4. <a href="#map">Mapping and variant calling using juliet</a>
+ * test
 5. <a href="#lofreq">Variant calling using lofreq</a>
 
 ***
