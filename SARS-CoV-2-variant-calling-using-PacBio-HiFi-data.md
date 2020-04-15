@@ -1,6 +1,6 @@
 **Last Updated**: 04/15/2020
 
-**Workflow Version**: v04-15-20 (the versioning is used here to help track changes in analysis recommendation overtime)
+**Workflow Version**: v04-15-20 (this versioning is to help track changes in the analysis recommendation overtime)
 
 ## PacBio Tool Prerequisites
 
@@ -9,7 +9,7 @@
 * [pbmm2](https://github.com/pacificbiosciences/pbmm2)
 * [juliet](https://github.com/PacificBiosciences/minorseq)
 
-You can get these PacBio tools either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
+These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
 
 ## Other Prerequisites 
 
@@ -45,7 +45,7 @@ ccs movie.subreads.bam ccs.bam
 
 ### 2. (if multiplexed) de-multiplex different patient samples
 
-Depending on how you multiplexed the samples, please use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. The next few steps assume you are working on the ccs reads of a single patient sample.
+Depending on how the samples were multiplexed, use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. The next few steps assume you are working on the CCS reads of a single patient sample.
 
 <a name="trim"/>
 
@@ -53,7 +53,7 @@ Depending on how you multiplexed the samples, please use [lima](https://github.c
 
 We have found that trimming away primers and downsampling over-sequenced regions help with reducing false positive variant calls. 
 
-First, run lima to identify and trim the primers. We have provided the [ARTIV v3 primers](https://github.com/Magdoll/CoSA/blob/master/data/arctic_ncov_v3.primers.renamed_for_lima.fasta) as an example.
+First, run lima to identify and trim the primers. The [ARTIV v3 primers](https://github.com/Magdoll/CoSA/blob/master/data/arctic_ncov_v3.primers.renamed_for_lima.fasta) are provided as an example.
 
 
 ```
@@ -88,7 +88,7 @@ cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
 
 ### 4. Mapping and variant calling
 
-We will use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then we will use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
+We use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
 
 The reference genome and the configuration .json file are in the [CoSA/data](https://github.com/Magdoll/CoSA/tree/master/data) directory. Note that in order to visualize the results on the [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=wuhCor1), the genome name has to be "NC_045512v2".
 
