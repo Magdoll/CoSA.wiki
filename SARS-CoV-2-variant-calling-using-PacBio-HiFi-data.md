@@ -23,6 +23,7 @@ You can get these PacBio tools either through [SMRTLink](https://www.pacb.com/pr
 1. <a href="#ccs">Generate CCS data</a>
 2. <a href="#demux">(if multiplexed) de-multiplex different patient samples</a>
 3. <a href="#trim">(optional) trim primers and downsample</a>
+4. <a href="#map">Mapping and variant calling</a>
 
 ***
 
@@ -85,7 +86,7 @@ cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
 
 <a name="map"/>
 
-### 4. Mapping and minor variant calling
+### 4. Mapping and variant calling
 
 We will use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then we will use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
 
