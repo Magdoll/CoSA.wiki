@@ -106,6 +106,8 @@ juliet -c sarscov2.json \
 
 We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
 
+<a name="lofreq"/>
+
 ### 4b. Variant calling using lofreq
 
 Alternatively, you can use [lofreq](https://csb5.github.io/lofreq/commands/) to call the variants.
