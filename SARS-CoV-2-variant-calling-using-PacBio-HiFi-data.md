@@ -6,6 +6,7 @@
 
 * [ccs](https://github.com/PacificBiosciences/ccs)
 * [lima](https://github.com/PacificBiosciences/barcoding)
+* [pbmm2](https://github.com/pacificbiosciences/pbmm2)
 * [juliet](https://github.com/PacificBiosciences/minorseq)
 
 You can get these PacBio tools either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
@@ -19,11 +20,19 @@ You can get these PacBio tools either through [SMRTLink](https://www.pacb.com/pr
 
 ***
 
+1. <a href="#ccs">Generate CCS data</a>
+2. <a href="#demux">(if multiplexed) de-multiplex different patient samples</a>
+3. <a href="#trim">(optional) trim primers and downsample</a>
+
+***
+
 
 ![](https://github.com/Magdoll/CoSA/blob/master/data/workflow-04-15-2020.png)
 
 
 ***
+
+<a name="ccs"/>
 
 ## 1. Generate CCS data
 
@@ -31,9 +40,13 @@ You can get these PacBio tools either through [SMRTLink](https://www.pacb.com/pr
 ccs movie.subreads.bam ccs.bam
 ```
 
+<a name="demux"/>
+
 ### 2. (if multiplexed) de-multiplex different patient samples
 
 Depending on how you multiplexed the samples, please use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. The next few steps assume you are working on the ccs reads of a single patient sample.
+
+<a name="trim"/>
 
 ### 3. (optional) trim primers and downsample
 
@@ -70,8 +83,23 @@ bash cmd
 cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
 ```
 
+<a name="map"/>
 
+### 4. Mapping and minor variant calling
 
+We will use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then we will use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
 
+The reference genome and the configuration .json file are in the [CoSA/data](https://github.com/Magdoll/CoSA/tree/master/data) directory. Note that in order to visualize the results on the [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=wuhCor1), the genome name has to be "NC_045512v2".
 
+```
+pbmm2 align --sort --preset HiFi \
+      NC_045512.2.fasta subsampled.ccs.Q20.fastq subsampled.mapped.bam \
 
+juliet -c sarscov2.json \
+     subsampled.mapped.bam \
+     subsampled.minperc10.juliet.html \
+     subsampled.minperc10.juliet.json \
+     --min-perc 10
+```
+
+We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
