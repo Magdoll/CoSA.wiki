@@ -24,6 +24,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 2. <a href="#demux">(if multiplexed) de-multiplex different patient samples</a>
 3. <a href="#trim">(optional) trim primers and downsample</a>
 4. <a href="#map">Mapping and variant calling</a>
+5. <a href="#useful">Useful commands for looking at coverage, bases, etc</a>
 
 ***
 
@@ -104,3 +105,7 @@ juliet -c sarscov2.json \
 ```
 
 We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
+
+<a name="useful"/>
+
+## 5. Useful commands for looking at coverage and missing bases
