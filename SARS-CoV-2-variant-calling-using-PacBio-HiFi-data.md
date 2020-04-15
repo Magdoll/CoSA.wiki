@@ -23,7 +23,8 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 1. <a href="#ccs">Generate CCS data</a>
 2. <a href="#demux">(if multiplexed) de-multiplex different patient samples</a>
 3. <a href="#trim">(optional) trim primers and downsample</a>
-4. <a href="#map">Mapping and variant calling</a>
+4a. <a href="#map">Mapping and variant calling</a>
+4b. <a href="#lofreq">Variant calling using lofreq</a>
 
 ***
 
@@ -86,7 +87,7 @@ cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
 
 <a name="map"/>
 
-### 4. Mapping and variant calling
+### 4a. Mapping and variant calling
 
 We use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
 
@@ -105,3 +106,15 @@ juliet -c sarscov2.json \
 
 We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
 
+### 4b. Variant calling using lofreq
+
+Alternatively, you can use [lofreq](https://csb5.github.io/lofreq/commands/) to call the variants.
+
+```
+lofreq call-parallel \
+    --pp-threads 30 \
+    --max-depth 1000 \
+    --ref NC_045512.2.fasta \
+    --out subsampled.lofreq.vcf \
+    subsampled.mapped.bam
+```
