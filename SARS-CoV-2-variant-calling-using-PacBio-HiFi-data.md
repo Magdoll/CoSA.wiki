@@ -115,8 +115,14 @@ Alternatively, you can use [lofreq](https://csb5.github.io/lofreq/commands/) to 
 ```
 lofreq call-parallel \
     --pp-threads 30 \
+    --no-default-filter
     --max-depth 1000 \
     --ref NC_045512.2.fasta \
     --out subsampled.lofreq.vcf \
     subsampled.mapped.bam
+
+lofreq filter \
+    -i subsampled.lofreq.vcf \
+    -o subsampled.lofreq.minperc10.vcf \
+    --af-min 0.1
 ```
