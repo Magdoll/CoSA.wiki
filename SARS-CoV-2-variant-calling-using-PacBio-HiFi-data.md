@@ -96,7 +96,7 @@ The reference genome and the configuration .json file are in the [CoSA/data](htt
 
 ```
 pbmm2 align --sort --preset HiFi \
-      NC_045512.2.fasta subsampled.ccs.Q20.fastq subsampled.mapped.bam \
+      NC_045512.2.fasta subsampled.ccs.Q20.fastq subsampled.mapped.bam 
 
 juliet -c sarscov2.json \
      subsampled.mapped.bam \
