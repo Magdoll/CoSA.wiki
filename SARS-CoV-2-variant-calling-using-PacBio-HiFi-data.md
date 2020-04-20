@@ -63,6 +63,7 @@ lima -j 30 --split-bam-named \
      --different \
      --ccs \
      --min-score-lead -1 \
+     [--peek-guess ] \
      ccs.bam arctic_ncov_v3.primers.renamed_for_lima.fasta output.bam
 ```
 
