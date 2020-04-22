@@ -141,3 +141,12 @@ lofreq filter \
     -o subsampled.lofreq.minperc10.vcf \
     --af-min 0.1
 ```
+
+
+
+## Workflow Changelog
+
+<details>
+    <summary>Click here to see workflow changes by version</summary>
+   * 04-22-2020: using `-w 1.1 --peek-guess` dramatically improves primer differentiations. validated on Artic v3 and Eden primer sets.
+</details>
