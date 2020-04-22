@@ -1,6 +1,6 @@
-**Last Updated**: 04/15/2020
+**Last Updated**: 04/22/2020
 
-**Workflow Version**: v04-15-20 (this versioning is to help track changes in the analysis recommendation overtime)
+**Workflow Version**: v04-22-20 (this versioning is to help track changes in the analysis recommendation overtime)
 
 ## PacBio Tool Prerequisites
 
@@ -63,9 +63,12 @@ lima -j 30 --split-bam-named \
      --different \
      --ccs \
      --min-score-lead -1 \
-     [--peek-guess ] \
+     --peek-guess \
+     --window-size-multi 1.1 \
      ccs.bam arctic_ncov_v3.primers.renamed_for_lima.fasta output.bam
 ```
+
+*NOTE* using `--window-size-multi 1.1` instead of the default which is `--window-size-multi 3` shows dramatic improvement in discerning similar amplicon primers. 
 
 Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
 
