@@ -1,6 +1,6 @@
 **Last Updated**: 04/22/2020
 
-**Workflow Version**: v04-22-20 (this versioning is to help track changes in the analysis recommendation overtime)
+**Workflow Version**: v04-22-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
 
 ## PacBio Tool Prerequisites
 
@@ -142,11 +142,13 @@ lofreq filter \
     --af-min 0.1
 ```
 
-
+<a name="change"/>
 
 ## Workflow Changelog
 
 <details>
     <summary>Click here to see workflow changes by version</summary>
-   * 04-22-2020: using `-w 1.1 --peek-guess` dramatically improves primer differentiations. validated on Artic v3 and Eden primer sets.
+   
+      * 04-22-2020: using `-w 1.1 --peek-guess` dramatically improves primer differentiations. validated on Artic v3 and Eden primer sets.
+
 </details>
