@@ -1,6 +1,6 @@
-**Last Updated**: 04/22/2020
+**Last Updated**: 04/30/2020
 
-**Workflow Version**: v04-22-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
+**Workflow Version**: v04-30-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
 
 ## PacBio Tool Prerequisites
 
@@ -60,7 +60,7 @@ First, run lima to identify and trim the primers. The [ARTIV v3 primers](https:/
 
 ```
 lima -j 30 --split-bam-named \
-     --different \
+     --different [or --neighbors, see note below]\
      --ccs \
      --min-score-lead -1 \
      --peek-guess \
@@ -69,6 +69,20 @@ lima -j 30 --split-bam-named \
 ```
 
 *NOTE* using `--window-size-multi 1.1` instead of the default which is `--window-size-multi 3` shows dramatic improvement in discerning similar amplicon primers. 
+
+*NOTE* it is recommended that you place the F/R primers adjacent in the primer fasta file and call lima with `--neighbors`, in this way, only valid amplicons (ex: 3F--3R) will be output. We've noticed non-valid amplicons (ex: 3F--10R) tend to be artifacts. To use `--neighbors`, your primer fasta must list F/R in adjacent manner like below:
+
+```
+>SARS2_A1F_31
+ACCAACCAACTTTCGATCTCTTGT
+>SARS2_A1R_2569
+GCTTCAACAGCTTCACTAGTAGGT
+>SARS2_A2F_4295
+ACAGTGCTTAAAAAGTGTAAAAGTGCC
+>SARS2_A2R_6847
+ACAGTATTCTTTGCTATAGTAGTCGGC
+...
+```
 
 Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
 
