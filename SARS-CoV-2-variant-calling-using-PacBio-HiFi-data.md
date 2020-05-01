@@ -1,6 +1,6 @@
-**Last Updated**: 04/30/2020
+**Last Updated**: 05/01/2020
 
-**Workflow Version**: v04-30-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
+**Workflow Version**: v05-01-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
 
 ## PacBio Tool Prerequisites
 
@@ -23,11 +23,10 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
-(3)<a href="#trim">(optional) trim primers and downsample</a>
-
-4a. <a href="#map">Mapping and variant calling using juliet</a>
-
-4b. <a href="#lofreq">Variant calling using lofreq</a>
+(3) <a href="#trim">(optional) trim primers and downsample</a><br/>
+(4a) <a href="#map">Mapping and variant calling using juliet</a><br/>
+(4b) <a href="#lofreq">Variant calling using lofreq</a><br/>
+(5) <a href="#consensus">Generating consensus sequence</a>
 
 ***
 
@@ -156,6 +155,40 @@ lofreq filter \
     -i subsampled.lofreq.vcf \
     -o subsampled.lofreq.minperc10.vcf \
     --af-min 0.1
+```
+
+<a name="consensus"/>
+
+### Generating consensus sequence 
+
+There are multiple ways to generate consensus sequence.
+
+#### Option 1. Use Racon
+
+You can use [Racon](https://github.com/lbcb-sci/racon) to generate consensus sequence.
+
+```
+samtools view -h subsampled.mapped.bam > subsampled.mapped.sam
+
+racon subsampled.ccs.Q20.fastq \
+      subsampled.mapped.sam \
+      NC_045512.2.fasta \
+      --no-trimming --no-trimming \
+      -q 20 -e 0.01 \
+      -t 30 > \
+      subsampled.minperc10.juliet.racon_consensus.fasta
+```
+
+#### Option 2. Use bcftools
+
+```
+bgzip subsampled.minperc10.juliet.vcf
+
+bcftools index subsampled.minperc10.juliet.vcf.gz
+
+cat  NC_045512.2.fasta | bcftools consensus \
+      subsampled.minperc10.juliet.vcf.gz > \
+      subsampled.minperc10.juliet.vcf_consensus.fasta
 ```
 
 <a name="change"/>
