@@ -26,6 +26,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 3. <a href="#trim">(optional) trim primers and downsample</a>
 
 4a. <a href="#map">Mapping and variant calling using juliet</a>
+
 4b. <a href="#lofreq">Variant calling using lofreq</a>
 
 ***
