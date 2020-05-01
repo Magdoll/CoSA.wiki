@@ -17,6 +17,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 * [samtools](http://www.htslib.org/)
 * [bamtools](https://github.com/pezmaster31/bamtools)
 * [PyVCF](https://github.com/jamescasbon/PyVCF), optional, only if you need to convert json to vcf
+* [Racon](https://github.com/lbcb-sci/racon), optional, if you want to use it to generate consensus sequence
 
 
 ***
@@ -199,5 +200,9 @@ cat  NC_045512.2.fasta | bcftools consensus \
     <summary>Click here to see workflow changes by version</summary>
    
 *04-22-2020*: using `-w 1.1 --peek-guess` dramatically improves primer differentiations. validated on Artic v3 and Eden primer sets.
+
+*04-30-2020*: modified lima to using `--neighbors` for valid F/R primer pairs only.
+
+*05-01-2020*: added section on consensus calling.
 
 </details>
