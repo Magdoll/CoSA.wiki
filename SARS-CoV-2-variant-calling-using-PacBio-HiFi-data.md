@@ -1,4 +1,4 @@
-**Last Updated**: 05/01/2020
+**Last Updated**: 05/15/2020
 
 **Workflow Version**: v05-01-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
 
@@ -191,6 +191,22 @@ cat  NC_045512.2.fasta | bcftools consensus \
       subsampled.minperc10.juliet.vcf.gz > \
       subsampled.minperc10.juliet.vcf_consensus.fasta
 ```
+
+
+#### Option 3. Use ConsensusFixer
+
+Using [ConsensusFixer](https://github.com/cbg-ethz/ConsensusFixer) you can determine the minimum coverage to call a consensus, otherwise it will be replaced with dash (`-`) first which we can then convert to `N`s.
+
+```
+java -jar ConsensusFixer.jar \
+    -i subsampled.mapped.bam -r NC_045512.2.fasta \
+     -mcc 20 -dash
+
+sed -i 's/-/N/g' consensus.fasta
+```
+
+where `-mcc` determines the minimum coverage required to a consensus base. The output filename is `consensus.fasta`
+
 
 <a name="change"/>
 
