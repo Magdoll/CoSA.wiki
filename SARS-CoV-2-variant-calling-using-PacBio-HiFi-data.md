@@ -24,7 +24,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
-(3) <a href="#trim">(optional) trim primers and downsample</a><br/>
+(3) <a href="#trim">Trim primers and downsample</a><br/>
 (4a) <a href="#map">Mapping and variant calling using juliet</a><br/>
 (4b) <a href="#lofreq">Variant calling using lofreq</a><br/>
 (5) <a href="#consensus">Generating consensus sequence</a>
@@ -98,9 +98,9 @@ patient2
 
 <a name="trim"/>
 
-### 3. (optional) trim primers and downsample
+### 3. Trim primers and downsample
 
-We have found that trimming away primers and downsampling over-sequenced regions help with reducing false positive variant calls. 
+Trimming away primers and downsampling over-sequenced regions help with reducing false positive variant calls. 
 
 First, run lima to identify and trim the primers. The [ARTIV v3 primers](https://github.com/Magdoll/CoSA/blob/master/data/arctic_ncov_v3.primers.renamed_for_lima.fasta) are provided as an example.
 
@@ -117,7 +117,9 @@ lima -j 30 --split-bam-named \
 
 *NOTE* using `--window-size-multi 1.1` instead of the default which is `--window-size-multi 3` shows dramatic improvement in discerning similar amplicon primers. 
 
-*NOTE* it is recommended that you place the F/R primers adjacent in the primer fasta file and call lima with `--neighbors`, in this way, only valid amplicons (ex: 3F--3R) will be output. We've noticed non-valid amplicons (ex: 3F--10R) tend to be artifacts. To use `--neighbors`, your primer fasta must list F/R in adjacent manner like below:
+#### Option 1. Use --neighbors to indicate distinct F/R primer pairs that are not re-used
+
+Place the F/R primers adjacent in the primer fasta file and call lima with `--neighbors`. In this way, only valid amplicons (ex: 3F--3R) will be output. We've noticed non-valid amplicons (ex: 3F--10R) tend to be artifacts. To use `--neighbors`, your primer fasta must list F/R in adjacent manner like below:
 
 ```
 >SARS2_A1F_31
@@ -131,11 +133,22 @@ ACAGTATTCTTTGCTATAGTAGTCGGC
 ...
 ```
 
+#### Option 2. Use --different if some primer sequences are re-used
+
+If you are using, say, ARTIC primers that have 1-to-many primer pairings, run lima with `--different`. Later, when you run `subsample_ampclions.py`, you can provide a whitelist of valid primer pairs using `--valid_pairs_file`.
+
+
 Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
 
 ```
-subsample_amplicons.py output --subsample_size 1000 > cmd
+subsample_amplicons.py \
+   output \
+   [--valid_pairs_file valid_pairs.txt] \
+   --subsample_size 1000 > cmd
 ```
+
+If you had run lima with `--different` and want to indicate which primer pairs are valid, use the `--valid_pairs_file` option and provide a tab-delimited [valid_pairs.txt file]().
+
 
 This will generate a `cmd` file that has the commands for subsampling each amplicon bam file. For example:
 
