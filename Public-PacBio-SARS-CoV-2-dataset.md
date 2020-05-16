@@ -1,6 +1,6 @@
 Last Updated: 05/16/2020
 
-## Eden primers on ATCC control
+### Eden primers on ATCC control
 
 * Eden primers (2.5kb amplicons)
 * ATCC control
