@@ -1,4 +1,4 @@
-**Last Updated**: 05/15/2020
+**Last Updated**: 05/16/2020
 
 **Workflow Version**: v05-01-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
 
@@ -50,6 +50,51 @@ ccs movie.subreads.bam ccs.bam
 ### 2. (if multiplexed) de-multiplex different patient samples
 
 Depending on how the samples were multiplexed, use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. The next few steps assume you are working on the CCS reads of a single patient sample.
+
+If you are using the M13 barcodes, for example, the [fasta sequences](https://github.com/Magdoll/CoSA/blob/master/data/Sequel_96_M13_Asymmetric.fasta) may look like this:
+
+```
+>bc1001_M13F
+CACATATCAGAGTGCGGTAAAACGACGGCCAGT
+>bc1002_M13F
+ACACACAGACTGTGAGGTAAAACGACGGCCAGT
+...
+>bc1066_M13R
+TATATGCTCTGTGTGACAGGAAACAGCTATGAC
+>bc1067_M13R
+CTCTATATATCTCGTCCAGGAAACAGCTATGAC
+```
+
+After running lima to demultiplex the barcodes, you may end up with *multiple F/R barcode pairs relating to a single patient*. To make these demux ccs bam files into separate directories by patient, make a tab-delimited, sample metadata file `sample_barcodes.metadata.txt` like this:
+
+```
+BarcodeName Sample
+bc1001_M13F--bc1066_M13R patient1
+bc1002_M13F--bc1067_M13R patient1
+bc1003_M13F--bc1068_M13R patient2
+bc1004_M13F--bc1069_M13R patient2
+```
+
+Then run the script:
+
+```
+combine_demux_by_patient.py \
+    sample.demux \
+    sample_barcodes.metadata.txt \
+    [--fofn_only]
+```
+
+use `--fofn_only` will generate just a `ccs.fofn` text file showing the location of the ccs bam files, instead of actually creating a new, merged ccs bam file per patient.
+
+After running this script you should get two directories:
+
+```
+patient1
+└── ccs.bam (or ccs.fofn)
+patient2
+└── ccs.bam (or ccs.fofn)
+```
+
 
 <a name="trim"/>
 
