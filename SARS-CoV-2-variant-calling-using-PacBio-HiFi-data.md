@@ -147,7 +147,7 @@ subsample_amplicons.py \
    --subsample_size 1000 > cmd
 ```
 
-If you had run lima with `--different` and want to indicate which primer pairs are valid, use the `--valid_pairs_file` option and provide a tab-delimited [valid_pairs.txt file]().
+If you had run lima with `--different` and want to indicate which primer pairs are valid, use the `--valid_pairs_file` option and provide a tab-delimited like this [valid_pairs.txt file](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_valid_pairs.txt).
 
 
 This will generate a `cmd` file that has the commands for subsampling each amplicon bam file. For example:
