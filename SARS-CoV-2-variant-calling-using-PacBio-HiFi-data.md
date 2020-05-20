@@ -25,9 +25,10 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
 (3) <a href="#trim">Trim primers and downsample</a><br/>
-(4a) <a href="#map">Mapping and variant calling using juliet</a><br/>
-(4b) <a href="#lofreq">Variant calling using lofreq</a><br/>
-(5) <a href="#consensus">Generating consensus sequence</a>
+(4) <a href="#cov">Generating per amplicon coverage BED file</a><br/>
+(5a) <a href="#map">Mapping and variant calling using juliet</a><br/>
+(5b) <a href="#lofreq">Variant calling using lofreq</a><br/>
+(6) <a href="#consensus">Generating consensus sequence</a>
 
 ***
 
@@ -165,9 +166,25 @@ bash cmd
 cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
 ```
 
+<a name="cov"/>
+
+### 4. Generating per amplicon coverage BED file
+
+You will likely want to see a coverage BED file that is before the subsampling. To do this, use the `output.lima.counts` output file after running lima with a BEDPE file that gives the pairings of primers for each expected amplicon.
+
+```
+generate_cov_bed_from_lima_counts.py \
+     output.lima.counts \
+     artic.expected_amplicon.bedpe \
+     --bedpe > output.lima.counts.bedgraph
+```
+
+To generate a BEDGRAPH file that you can load into IGV to show the per-amplicon coverage. See [here for an example for amplicon BEDPE](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_amplicon.bedpe)
+
+
 <a name="map"/>
 
-### 4a. Mapping and variant calling
+### 5a. Mapping and variant calling
 
 We use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
 
@@ -198,7 +215,7 @@ juliet_json_to_vcf.py \
 
 <a name="lofreq"/>
 
-### 4b. Variant calling using lofreq
+### 5b. Variant calling using lofreq
 
 Alternatively, you can use [lofreq](https://csb5.github.io/lofreq/commands/) to call the variants.
 
@@ -219,7 +236,7 @@ lofreq filter \
 
 <a name="consensus"/>
 
-### Generating consensus sequence 
+### 6. Generating consensus sequence 
 
 There are multiple ways to generate consensus sequence.
 
