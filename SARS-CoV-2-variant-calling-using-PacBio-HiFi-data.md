@@ -1,13 +1,19 @@
-**Last Updated**: 05/16/2020
+**Last Updated**: 02/11/2020
 
-**Workflow Version**: v05-01-20 (this versioning is to help <a href="#change">track changes</a> in the analysis recommendation overtime)
+
+## Python Requirements
+ 
+* Python 3.7+
+* [BioPython](https://biopython.org/)
+* [PyVCF](https://github.com/jamescasbon/PyVCF)* [PyVCF](https://github.com/jamescasbon/PyVCF)
+ 
+I recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
 
 ## PacBio Tool Prerequisites
 
 * [ccs](https://github.com/PacificBiosciences/ccs)
 * [lima](https://github.com/PacificBiosciences/barcoding)
-* [pbmm2](https://github.com/pacificbiosciences/pbmm2)
-* [juliet](https://github.com/PacificBiosciences/minorseq)
+* pbaa support coming soon
 
 These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
 
@@ -16,8 +22,9 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 * CoSA - this repository. Follow the [install](https://github.com/Magdoll/CoSA/#install) directions.
 * [samtools](http://www.htslib.org/)
 * [bamtools](https://github.com/pezmaster31/bamtools)
-* [PyVCF](https://github.com/jamescasbon/PyVCF), optional, only if you need to convert json to vcf
-* [Racon](https://github.com/lbcb-sci/racon), optional, if you want to use it to generate consensus sequence
+* [bcftools](http://samtools.github.io/bcftools/bcftools.html)
+
+
 
 
 ***
