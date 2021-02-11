@@ -200,6 +200,52 @@ Support for pbaa to VCF output is coming soon.
 
 ### 5. Generating consensus sequence using VCFCons
 
+[VCFCons.py](https://github.com/Magdoll/CoSA/blob/master/vcf/VCFCons.py) accepts an input VCF and outputs a consensus sequence.
+
+```
+usage: VCFCons.py [-h] [-c MIN_COVERAGE]
+                  [-f MIN_ALT_FREQ] [-q MIN_QUAL] [--use_vcf_info]
+                  [--vcf_type {pbaa,deepvariant,CLC}]
+                  ref_fasta prefix
+
+positional arguments:
+  ref_fasta             Reference fasta (should be Wuhan ref)
+  prefix                Sample prefix
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c MIN_COVERAGE, --min_coverage MIN_COVERAGE
+                        Minimum base coverage to call a base (default: 4)
+  -f MIN_ALT_FREQ, --min_alt_freq MIN_ALT_FREQ
+  -q MIN_QUAL, --min_qual MIN_QUAL
+                        Minimum QUAL cutoff (default: 100)
+  --use_vcf_info        Use VCF info for read depth(DP) and allele depth (AD)
+                        info (default: off)
+  --vcf_type {pbaa,deepvariant,CLC,bcftools}
+                        VCF format info, only used if --use_vcf_info is ON
+
+```
+
+If you run with the command `VCFCons.py NC_045512.fa sample`, it expect to see the following files:
+```
+sample.vcf            # VCF output from one of the variant callers
+sample.bam.mpileup    # pileup file of the input aligned to ref genome
+```
+
+For each position in the genome, VCFCons will output bases according to the following:
+
+* If the position is covered by less than `--min_coverage` reads, output 'N'
+* If the position has a variant call and the variant frequency is greater than `--min_alt_freq`, output ALT base; otherwise output REF
+* Variant frequency is determined by the pileup unless otherwise specific using `--use_vcf_info` and `--vcf_type=xxxx`
+* If the position has a variant call with QUAL less than `--min_qual`, output REF instead
+
+The output of VCFCons.py contains:
+```
+sample.vcfcons.vcf    # VCF file with low qual variants removed
+sample.vcfcons.fasta          # a single consensus sequence, useful for data submission 
+sample.vcfcons.frag.fasta     # consensus sequence broken up by 'N' regions, useful for mapping
+```
+
 
 
 ## Other misc useful scripts
