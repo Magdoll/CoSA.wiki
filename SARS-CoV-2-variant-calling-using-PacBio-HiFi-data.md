@@ -40,7 +40,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 ***
 
 
-![](https://github.com/Magdoll/CoSA/blob/master/data/workflow-04-22-2020.png)
+![](https://github.com/Magdoll/images_public/blob/master/CoSA_figures/CoSA_workflow_boinfx.png)
 
 
 ***
