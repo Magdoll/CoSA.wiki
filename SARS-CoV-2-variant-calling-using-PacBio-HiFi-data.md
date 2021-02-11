@@ -117,6 +117,7 @@ First, run lima to identify and trim the primers. The [ARTIV v3 primers](https:/
 lima -j 30 --split-bam-named \
      --different [or --neighbors or --same, see note below]\
      --ccs \
+     --min-score-lead 10 \
      --min-score 80
      ccs.bam amplicon_primers.fasta output.bam
 ```
@@ -141,7 +142,9 @@ ACAGTATTCTTTGCTATAGTAGTCGGC
 
 If you are using, say, ARTIC primers that have 1-to-many primer pairings, run lima with `--different`. Later, when you run `subsample_ampclions.py`, you can provide a whitelist of valid primer pairs using `--valid_pairs_file`.
 
-#### Subsampling by amplicon
+#### (optional) Subsampling by amplicon
+
+This is optional and only useful, for, say, if certain amplicons have >10000-fold coverage.
 
 Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
 
