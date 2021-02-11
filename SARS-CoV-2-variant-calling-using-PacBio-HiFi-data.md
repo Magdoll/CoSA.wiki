@@ -191,10 +191,14 @@ time singularity exec --bind $PWD,/scratch:/tmp,/usr/lib/locale/ \
 set +x
 ```
 
+#### 4(c). variant calling using pbaa
+
+Support for pbaa to VCF output is coming soon.
+
 
 <a name="consensus"/>
 
-### 6. Generating consensus sequence using VCFCons
+### 5. Generating consensus sequence using VCFCons
 
 
 
