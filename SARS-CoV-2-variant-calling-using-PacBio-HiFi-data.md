@@ -146,12 +146,12 @@ If you are using, say, ARTIC primers that have 1-to-many primer pairings, run li
 
 <a name="map"/>
 
-### 5a. Variant Calling
+### 4. Variant Calling
 
 There are several options for variant calling. All of them will produce a VCF file. 
 
 
-#### bcftools
+#### 4(a). variant calling using bcftools
 
 [bcftools](http://samtools.github.io/bcftools/bcftools.html) accepts an aligned BAM pileup file and produces a VCF file.
 
@@ -166,6 +166,30 @@ bcftools mpileup -f NC_045512.fa sample.bam | bcftools call -mv -Ov -o sample.vc
 *NOTE:* bcftools can produce low-quality/frequency variant calls. Use <a href="#consensus>VCFCons</a> in the next section to filter.
 
 
+#### 4(b). variant calling using DeepVariant
+
+[DeepVariant](https://github.com/google/deepvariant) accepts an aligned BAM file and produces a VCF file. You will probably want to store a local `.sif` file before running this for the first time.
+
+```
+#!/bin/bash
+
+set -x
+
+#BIN_VERSION=1.1.0
+# before you run this script, run the following from the command line
+# singularity pull docker://google/deepvariant:1.1.0
+
+time singularity exec --bind $PWD,/scratch:/tmp,/usr/lib/locale/ \
+  <local_path>/deepvariant_1.1.0.sif \
+    <path_to>/bin/run_deepvariant \
+    --model_type PACBIO \
+    --ref NC_045512.fa \
+    --reads sample.bam \
+    --output_vcf sample.bcf \
+    --num_shards 30
+
+set +x
+```
 
 
 <a name="consensus"/>
