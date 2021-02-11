@@ -31,12 +31,13 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
-(3) <a href="#trim">Trim primers and downsample</a><br/>
-(4) <a href="#cov">Generating per amplicon coverage BED file</a><br/>
-(5a) <a href="#map">Mapping and variant calling using juliet</a><br/>
-(5b) <a href="#lofreq">Variant calling using lofreq</a><br/>
-(6) <a href="#consensus">Generating consensus sequence</a>
+(3) <a href="#trim">Trim primers</a><br/>
+(4) <a href="#map">Variant calling</a><br/>
+(5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
 
+Misc useful tools:
+* <a href="#down">Downsampling reads per amplicon</a>
+* <a href="#cov">Generating per amplicon coverage BED file</a>
 ***
 
 
@@ -106,7 +107,7 @@ patient2
 
 <a name="trim"/>
 
-### 3. Trim primers and downsample
+### 3. Trim primers
 
 Trimming away primers help with reducing false positive variant calls. 
 
@@ -141,51 +142,6 @@ ACAGTATTCTTTGCTATAGTAGTCGGC
 #### Option 2. Use --different if some primer sequences are re-used
 
 If you are using, say, ARTIC primers that have 1-to-many primer pairings, run lima with `--different`. Later, when you run `subsample_ampclions.py`, you can provide a whitelist of valid primer pairs using `--valid_pairs_file`.
-
-#### (optional) Subsampling by amplicon
-
-This is optional and only useful, for, say, if certain amplicons have >10000-fold coverage.
-
-Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
-
-```
-subsample_amplicons.py \
-   output \
-   [--valid_pairs_file valid_pairs.txt] \
-   --subsample_size 1000 > cmd
-```
-
-If you had run lima with `--different` and want to indicate which primer pairs are valid, use the `--valid_pairs_file` option and provide a tab-delimited like this [valid_pairs.txt file](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_valid_pairs.txt).
-
-
-This will generate a `cmd` file that has the commands for subsampling each amplicon bam file. For example:
-
-```
-samtools view -b -s 0.24 output.nCoV_3F--nCoV_3R.bam | bamtools convert -format fastq > output.nCoV_3F--nCoV_3R.subsampled.fastq
-samtools view -b -s 0.10 output.nCoV_5F--nCoV_5R.bam | bamtools convert -format fastq > output.nCoV_5F--nCoV_5R.subsampled.fastq
-```
-
-Execute the cmd file, then concatenate the outputs into a single FASTQ file.
-
-```
-bash cmd
-cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
-```
-
-<a name="cov"/>
-
-### 4. Generating per amplicon coverage BED file
-
-You will likely want to see a coverage BED file that is before the subsampling. To do this, use the `output.lima.counts` output file after running lima with a BEDPE file that gives the pairings of primers for each expected amplicon.
-
-```
-generate_cov_bed_from_lima_counts.py \
-     output.lima.counts \
-     artic.expected_amplicon.bedpe \
-     --bedpe > output.lima.counts.bedgraph
-```
-
-To generate a BEDGRAPH file that you can load into IGV to show the per-amplicon coverage. See [here for an example for amplicon BEDPE](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_amplicon.bedpe)
 
 
 <a name="map"/>
@@ -242,65 +198,55 @@ lofreq filter \
 
 <a name="consensus"/>
 
-### 6. Generating consensus sequence 
+### 6. Generating consensus sequence using VCFCons
 
-There are multiple ways to generate consensus sequence.
 
-#### Option 1. Use Racon
 
-You can use [Racon](https://github.com/lbcb-sci/racon) to generate consensus sequence.
+## Other misc useful scripts
 
-```
-samtools view -h subsampled.mapped.bam > subsampled.mapped.sam
+<a name="down"/>
 
-racon subsampled.ccs.Q20.fastq \
-      subsampled.mapped.sam \
-      NC_045512.2.fasta \
-      --no-trimming --no-trimming \
-      -q 20 -e 0.01 \
-      -t 30 > \
-      subsampled.minperc10.juliet.racon_consensus.fasta
-```
+### Downsampling reads by amplicon
 
-#### Option 2. Use bcftools
+This is optional and only useful, for, say, if certain amplicons have >10000-fold coverage.
+
+Informative output files from lima include `output.lima.summary` and `output.lima.counts`. It is the `output.lima.counts` file that the CoSA script [subsample_amplicons.py](https://github.com/Magdoll/CoSA/blob/master/cosa/pacbio/subsample_amplicons.py) uses to downsample certain amplicons.
 
 ```
-bgzip subsampled.minperc10.juliet.vcf
-
-bcftools index subsampled.minperc10.juliet.vcf.gz
-
-cat  NC_045512.2.fasta | bcftools consensus \
-      subsampled.minperc10.juliet.vcf.gz > \
-      subsampled.minperc10.juliet.vcf_consensus.fasta
+subsample_amplicons.py \
+   output \
+   [--valid_pairs_file valid_pairs.txt] \
+   --subsample_size 1000 > cmd
 ```
 
+If you had run lima with `--different` and want to indicate which primer pairs are valid, use the `--valid_pairs_file` option and provide a tab-delimited like this [valid_pairs.txt file](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_valid_pairs.txt).
 
-#### Option 3. Use ConsensusFixer
 
-Using [ConsensusFixer](https://github.com/cbg-ethz/ConsensusFixer) you can determine the minimum coverage to call a consensus, otherwise it will be replaced with dash (`-`) first which we can then convert to `N`s.
+This will generate a `cmd` file that has the commands for subsampling each amplicon bam file. For example:
 
 ```
-java -jar ConsensusFixer.jar \
-    -i subsampled.mapped.bam -r NC_045512.2.fasta \
-     -mcc 20 -dash
-
-sed -i 's/-/N/g' consensus.fasta
+samtools view -b -s 0.24 output.nCoV_3F--nCoV_3R.bam | bamtools convert -format fastq > output.nCoV_3F--nCoV_3R.subsampled.fastq
+samtools view -b -s 0.10 output.nCoV_5F--nCoV_5R.bam | bamtools convert -format fastq > output.nCoV_5F--nCoV_5R.subsampled.fastq
 ```
 
-where `-mcc` determines the minimum coverage required to a consensus base. The output filename is `consensus.fasta`
+Execute the cmd file, then concatenate the outputs into a single FASTQ file.
 
+```
+bash cmd
+cat output*subsampled.fastq > subsampled.ccs.Q20.fastq
+```
 
-<a name="change"/>
+<a name="cov"/>
 
-## Workflow Changelog
+### Generating per amplicon coverage BED file
 
-<details>
-    <summary>Click here to see workflow changes by version</summary>
-   
-*04-22-2020*: using `-w 1.1 --peek-guess` dramatically improves primer differentiations. validated on Artic v3 and Eden primer sets.
+You will likely want to see a coverage BED file that is before the subsampling. To do this, use the `output.lima.counts` output file after running lima with a BEDPE file that gives the pairings of primers for each expected amplicon.
 
-*04-30-2020*: modified lima to using `--neighbors` for valid F/R primer pairs only.
+```
+generate_cov_bed_from_lima_counts.py \
+     output.lima.counts \
+     artic.expected_amplicon.bedpe \
+     --bedpe > output.lima.counts.bedgraph
+```
 
-*05-01-2020*: added section on consensus calling.
-
-</details>
+To generate a BEDGRAPH file that you can load into IGV to show the per-amplicon coverage. See [here for an example for amplicon BEDPE](https://github.com/Magdoll/CoSA/blob/master/data/artic.example_amplicon.bedpe)
