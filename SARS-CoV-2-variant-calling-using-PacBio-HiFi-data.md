@@ -5,7 +5,7 @@
  
 * Python 3.7+
 * [BioPython](https://biopython.org/)
-* [PyVCF](https://github.com/jamescasbon/PyVCF)* [PyVCF](https://github.com/jamescasbon/PyVCF)
+* [PyVCF](https://github.com/jamescasbon/PyVCF)
  
 I recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
 
