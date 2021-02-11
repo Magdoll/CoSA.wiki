@@ -47,7 +47,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 
 <a name="ccs"/>
 
-## 1. Generate CCS data
+### 1. Generate CCS data
 
 ```
 ccs movie.subreads.bam ccs.bam
