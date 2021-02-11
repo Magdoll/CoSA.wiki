@@ -108,22 +108,18 @@ patient2
 
 ### 3. Trim primers and downsample
 
-Trimming away primers and downsampling over-sequenced regions help with reducing false positive variant calls. 
+Trimming away primers help with reducing false positive variant calls. 
 
 First, run lima to identify and trim the primers. The [ARTIV v3 primers](https://github.com/Magdoll/CoSA/blob/master/data/arctic_ncov_v3.primers.renamed_for_lima.fasta) are provided as an example.
 
 
 ```
 lima -j 30 --split-bam-named \
-     --different [or --neighbors, see note below]\
+     --different [or --neighbors or --same, see note below]\
      --ccs \
-     --min-score-lead -1 \
-     --peek-guess \
-     --window-size-multi 1.1 \
-     ccs.bam arctic_ncov_v3.primers.renamed_for_lima.fasta output.bam
+     --min-score 80
+     ccs.bam amplicon_primers.fasta output.bam
 ```
-
-*NOTE* using `--window-size-multi 1.1` instead of the default which is `--window-size-multi 3` shows dramatic improvement in discerning similar amplicon primers. 
 
 #### Option 1. Use --neighbors to indicate distinct F/R primer pairs that are not re-used
 
