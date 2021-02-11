@@ -116,7 +116,7 @@ First, run lima to identify and trim the primers. The [ARTIV v3 primers](https:/
 
 ```
 lima -j 30 --split-bam-named \
-     --different [or --neighbors or --same, see note below]\
+     --different [or --neighbors, see note below]\
      --ccs \
      --min-score-lead 10 \
      --min-score 80
@@ -146,55 +146,27 @@ If you are using, say, ARTIC primers that have 1-to-many primer pairings, run li
 
 <a name="map"/>
 
-### 5a. Mapping and variant calling
+### 5a. Variant Calling
 
-We use [pbmm2](https://github.com/pacificbiosciences/pbmm2) which is a [minimap2](https://github.com/lh3/minimap2) wrapper to align to the reference genome. Then use [juliet](https://github.com/PacificBiosciences/minorseq) to call the minor variants.
+There are several options for variant calling. All of them will produce a VCF file. 
 
-The reference genome and the configuration .json file are in the [CoSA/data](https://github.com/Magdoll/CoSA/tree/master/data) directory. Note that in order to visualize the results on the [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=wuhCor1), the genome name has to be "NC_045512v2".
 
-```
-pbmm2 align --sort --preset HiFi \
-      NC_045512.2.fasta subsampled.ccs.Q20.fastq subsampled.mapped.bam 
+#### bcftools
 
-juliet -c sarscov2.json \
-     subsampled.mapped.bam \
-     subsampled.minperc10.juliet.html \
-     subsampled.minperc10.juliet.json \
-     --min-perc 10
-```
+[bcftools](http://samtools.github.io/bcftools/bcftools.html) accepts an aligned BAM pileup file and produces a VCF file.
 
-We currently recommend using `--min-perc 10` to only look at minor variant frequencies above 10%. We welcome feedback on trying different frequency cutoffs. 
-
-To convert the juliet json into VCF, use the CoSA script below (this requires [PyVCF](https://github.com/jamescasbon/PyVCF)):
+To produce the input BAM file, use the output from the previous step, which is a per-patient, primer-trimmed CCS BAM file.
 
 ```
-juliet_json_to_vcf.py \
-      subsampled.minperc10.juliet.json \
-      sarscov2.json \
-      subsampled.minperc10.juliet.vcf
+pbamm2 align NC_045512.fa per_patient.primer_trimed.bam > sample.bam
+samtools mpileup --min-BQ 1 -f NC_045512.fa -s sample.bam > sample.bam.mpileup
+bcftools mpileup -f NC_045512.fa sample.bam | bcftools call -mv -Ov -o sample.vcf
 ```
 
+*NOTE:* bcftools can produce low-quality/frequency variant calls. Use <a href="#consensus>VCFCons</a> in the next section to filter.
 
-<a name="lofreq"/>
 
-### 5b. Variant calling using lofreq
 
-Alternatively, you can use [lofreq](https://csb5.github.io/lofreq/commands/) to call the variants.
-
-```
-lofreq call-parallel \
-    --pp-threads 30 \
-    --no-default-filter \
-    --max-depth 1000 \
-    --ref NC_045512.2.fasta \
-    --out subsampled.lofreq.vcf \
-    subsampled.mapped.bam
-
-lofreq filter \
-    -i subsampled.lofreq.vcf \
-    -o subsampled.lofreq.minperc10.vcf \
-    --af-min 0.1
-```
 
 <a name="consensus"/>
 
