@@ -74,6 +74,19 @@ TATATGCTCTGTGTGACAGGAAACAGCTATGAC
 CTCTATATATCTCGTCCAGGAAACAGCTATGAC
 ```
 
+The exact lima parameters may need to be adjusted, by currently we are using:
+
+```
+lima --num-threads 16 \
+     --split-bam-named \
+     --different \
+     --ccs \
+     --min-score-lead 10 \
+     --min-score 80
+```
+
+We recommend removing `--peek-guess`. Use min score lead to help make sure the barcodes are truly called correctly – otherwise we will be mixing reads from different patient samples. Using `--min-score 80` and `--min-score-lead 10` means a bit of loss on the reads – but when we do assign them to a sample, it's confident about it.
+
 After running lima to demultiplex the barcodes, you may end up with *multiple F/R barcode pairs relating to a single patient*. To make these demux ccs bam files into separate directories by patient, make a tab-delimited, sample metadata file `sample_barcodes.metadata.txt` like this:
 
 ```
