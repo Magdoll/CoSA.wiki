@@ -135,7 +135,7 @@ After this step, everything should be analyzed on a per-patient sample basis.
 
 Trimming away amplicon primers help with reducing false positive variant calls. 
 
-First, run lima to identify and trim the amplicon primers. If you had a multiplexed patient sample, this would be your second time running lima - but you are now running lima on a per-patient-sample basis, where reads have been stripped of barcodes including the M13 universal sequence. The [Freed primers](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_primers.fasta) are provided as an amplicon primer fasta example.
+Run lima to identify and trim the amplicon primers. If you had a multiplexed patient sample, this would be your second time running lima - but you are now running lima on a per-patient-sample basis, where reads have been stripped of barcodes including the M13 universal sequence. The [Freed primers](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_primers.fasta) are provided as an amplicon primer fasta example.
 
 
 ```
