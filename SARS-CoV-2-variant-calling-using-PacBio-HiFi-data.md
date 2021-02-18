@@ -178,7 +178,7 @@ There are several options for variant calling. All of them will produce a VCF fi
 |---|---|---|---|
 | bcftools  | aligned BAM | VCF  | N  | 
 | DeepVariant | aligned BAM | VCF  | N  |   
-| pbaa  | fastq  | VCF (after conversion)  |  Y | 
+| pbaa  | fastq & guide ref  | VCF (after conversion)  |  Y | 
 
 
 #### 4(a). variant calling using bcftools
@@ -229,7 +229,9 @@ An example bash script for running VCFCons.py after running DeepVariant is [run_
 
 #### 4(c). variant calling using pbaa
 
-*pbaa* accepts an input fastq (which should be trimmed of amplicon primers) and a guide reference, and outputs a cluster sequence. We need additional scripts to convert the cluster sequence to VCF format so we can run VCFCons.py.
+[pbaa](https://github.com/PacificBiosciences/pbAA) accepts an input fastq and a guide reference, and outputs a cluster sequence. We need additional scripts to convert the cluster sequence to VCF format so we can run VCFCons.py.
+
+The guide reference for pbaa must be a non-overlapping portions of the ref genome where each amplicon is designed based upon. Since amplicons do overlap, you can pick a middle point between the amplicon intersection to define guides. It's ok if guides don't cover the whole amplicon - they are *guides* to place the input sequences. See the [Freed primer set-based pbaa guide reference](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_guide_for_pbaa.fasta) as an example.
 
 ```
 bamtools convert -format fastq -in sample.bam > sample.fastq
