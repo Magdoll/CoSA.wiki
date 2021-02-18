@@ -177,7 +177,7 @@ There are several options for variant calling. All of them will produce a VCF fi
 | caller | input  |  output | calls large (>100bp) indels? |
 |---|---|---|---|
 | bcftools  | aligned BAM | VCF  | N  | 
-| DeepVariant aligned BAM | VCF  | N  |   
+| DeepVariant | aligned BAM | VCF  | N  |   
 | pbaa  | fastq  | VCF (after conversion)  |  Y | 
 
 
