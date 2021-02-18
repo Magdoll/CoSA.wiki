@@ -208,7 +208,7 @@ set +x
 ```
 
 
-An example bash script for running VCFCons.py after running DeepVariant is [run_VCFCons_deepvariant.sh](hhttps://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_deepvariant.sh)
+An example bash script for running VCFCons.py after running DeepVariant is [run_VCFCons_deepvariant.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_deepvariant.sh)
 
 
 #### 4(c). variant calling using pbaa
@@ -247,9 +247,9 @@ An example bash script for running pbaa is [run_pbaa.sh](https://github.com/Magd
 [VCFCons.py](https://github.com/Magdoll/CoSA/blob/master/vcf/VCFCons.py) accepts an input VCF and outputs a consensus sequence.
 
 ```
-usage: VCFCons.py [-h] [-c MIN_COVERAGE]
-                  [-f MIN_ALT_FREQ] [-q MIN_QUAL] [--use_vcf_info]
-                  [--vcf_type {pbaa,deepvariant,CLC}]
+usage: VCFCons.py [-h] [--input_depth INPUT_DEPTH] [--input_vcf INPUT_VCF]
+                  [-c MIN_COVERAGE] [-f MIN_ALT_FREQ] [-q MIN_QUAL] --vcf_type
+                  {pbaa,deepvariant,CLC,bcftools}
                   ref_fasta prefix
 
 positional arguments:
@@ -258,29 +258,35 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  --input_depth INPUT_DEPTH
+                        (optional) Input depth file, if not given, then
+                        <prefix>.bam.depth is expected.
+  --input_vcf INPUT_VCF
+                        (optional) Input VCF file, if not given, then
+                        <prefix>.VCF is expected.
   -c MIN_COVERAGE, --min_coverage MIN_COVERAGE
                         Minimum base coverage to call a base (default: 4)
   -f MIN_ALT_FREQ, --min_alt_freq MIN_ALT_FREQ
+                        Minimum variant frequency (default: 0.5)
   -q MIN_QUAL, --min_qual MIN_QUAL
                         Minimum QUAL cutoff (default: 100)
-  --use_vcf_info        Use VCF info for read depth(DP) and allele depth (AD)
-                        info (default: off)
   --vcf_type {pbaa,deepvariant,CLC,bcftools}
-                        VCF format info, only used if --use_vcf_info is ON
+                        VCF format info
 
 ```
 
 If you run with the command `VCFCons.py NC_045512.fa sample`, it expect to see the following files:
 ```
 sample.vcf            # VCF output from one of the variant callers
-sample.bam.mpileup    # pileup file of the input aligned to ref genome
+sample.bam.depth      # depth file of the input aligned to ref genome
 ```
+
+You can get the depth file using `samtools depth`.
 
 For each position in the genome, VCFCons will output bases according to the following:
 
 * If the position is covered by less than `--min_coverage` reads, output 'N'
 * If the position has a variant call and the variant frequency is greater than `--min_alt_freq`, output ALT base; otherwise output REF
-* Variant frequency is determined by the pileup unless otherwise specific using `--use_vcf_info` and `--vcf_type=xxxx`
 * If the position has a variant call with QUAL less than `--min_qual`, output REF instead
 
 The output of VCFCons.py contains:
