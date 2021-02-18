@@ -174,11 +174,11 @@ If you are using, say, ARTIC primers that have 1-to-many primer pairings, run li
 
 There are several options for variant calling. All of them will produce a VCF file. 
 
-| caller | input  |  output | calls large (>100bp) indels?  |   |
-|---|---|---|---|---|
-| bcftools  | aligned BAM | VCF  | N  |   |
-| DeepVariant aligned BAM | VCF  | N  |   |   |
-| pbaa  | fastq  | VCF (after conversion)  |  Y |   |
+| caller | input  |  output | calls large (>100bp) indels? |
+|---|---|---|---|
+| bcftools  | aligned BAM | VCF  | N  | 
+| DeepVariant aligned BAM | VCF  | N  |   
+| pbaa  | fastq  | VCF (after conversion)  |  Y | 
 
 
 #### 4(a). variant calling using bcftools
