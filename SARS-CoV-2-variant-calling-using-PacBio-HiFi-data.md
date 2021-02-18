@@ -194,7 +194,7 @@ An example bash script for running bcftools combined with VCFCons.py is [run_VCF
 
 #### 4(b). variant calling using DeepVariant
 
-[DeepVariant](https://github.com/google/deepvariant) accepts an aligned BAM file and produces a VCF file. You will probably want to store a local `.sif` file before running this for the first time.
+[DeepVariant](https://github.com/google/deepvariant) accepts an aligned BAM file and produces a VCF file. You will probably want to store a local `.sif` file before running this for the first time. If you run `singularity pull docker://google/deepvariant:1.1.0` once, you should get a local `.sif` file and you can point to that in your bash script below.
 
 ```
 #!/bin/bash
@@ -210,8 +210,8 @@ time singularity exec --bind $PWD,/scratch:/tmp,/usr/lib/locale/ \
     <path_to>/bin/run_deepvariant \
     --model_type PACBIO \
     --ref NC_045512.fa \
-    --reads sample.bam \
-    --output_vcf sample.bcf \
+    --reads sample.aligned.bam \
+    --output_vcf sample.vcf \
     --num_shards 30
 
 set +x
