@@ -215,6 +215,28 @@ An example bash script for running VCFCons.py after running DeepVariant is [run_
 
 *pbaa* accepts an input fastq (which should be trimmed of amplicon primers) and a guide reference, and outputs a cluster sequence. We need additional scripts to convert the cluster sequence to VCF format so we can run VCFCons.py.
 
+```
+bamtools convert -format fastq -in sample.bam > sample.fastq
+samtools faidx sample.fastq
+
+pbaa cluster --min-cluster-read-count 2 --trim-ends 0 \
+   sarscov2_guide_for_pbaa.fasta sample.fastq sample_pbaa
+
+consensusVariants.py -r sample_pbaa \
+                     -p sample_pbaa \
+                     --read_info sample_pbaa_read_info.txt \
+                     --hifiSupport sample.fastq \
+                     NC_045512.2.fasta \
+                     sample_pbaa_passed_cluster_sequences.fasta
+
+pbaa2vcf.py --passOnly -s barcode \
+            -o sample_pbaa.vcf \
+            sample_pbaa_alleles.csv \
+            sample_pbaa_variants.csv \
+            NC_045512.2.fasta
+```
+
+After you obtain the output VCF `sample_pbaa.vcf` you can run it through VCFCons.py.
 
 An example bash script for running pbaa is [run_pbaa.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_pbaa.sh). After running this, you can follow up with VCFCons.py as shown in [run_VCFCons_pbaa.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_pbaa.sh)
 
