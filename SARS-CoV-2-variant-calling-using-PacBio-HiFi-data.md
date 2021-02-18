@@ -94,8 +94,6 @@ lima --num-threads 16 \
 
 We recommend removing `--peek-guess` as this can cause issues in patient samples with low yield. Use `--min-score-lead 10 --min-score 80` to help make sure the barcodes are truly called correctly and reads are assigned to the right patient samples. 
 
-*If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0)
-
 After running lima to demultiplex the barcodes, you may end up with *multiple F/R barcode pairs relating to a single patient*. To make these demux ccs bam files into separate directories by patient, make a tab-delimited, sample metadata file `sample_barcodes.metadata.txt` like this:
 
 ```
@@ -106,7 +104,7 @@ bc1003_M13F--bc1068_M13R patient2
 bc1004_M13F--bc1069_M13R patient2
 ```
 
-Then run the script:
+Then run the script [combine_demux_by_patient.py](https://github.com/Magdoll/CoSA/blob/master/cosa/utils/combine_demux_by_patient.py) from CoSA:
 
 ```
 combine_demux_by_patient.py \
@@ -125,6 +123,8 @@ patient1
 patient2
 └── ccs.bam (or ccs.fofn)
 ```
+
+*If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0). As part of running the SMRTLink application, you will be asked to provide a barcode-to-sample assignment via the `Assign Bio Sample Names to Barcodes` field, so you do not need to run CoSA script `combine_demux_by_patient.py`. See [File Download screenshot example](https://www.dropbox.com/s/vh6px57w9hg4ejt/SL_Demux_FileDownload.png?dl=0).
 
 
 <a name="trim"/>
