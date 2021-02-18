@@ -33,7 +33,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
 (3) <a href="#trim">Trim amplicon primers</a><br/>
-(4) <a href="#map">Variant calling</a><br/>
+(4) <a href="#map">Variant calling using (a)bcftools, (b)DeepVariant, (c)pbaa</a><br/>
 (5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
 
 Misc useful tools:
