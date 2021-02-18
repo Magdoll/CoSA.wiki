@@ -269,7 +269,7 @@ An example bash script for running pbaa is [run_pbaa.sh](https://github.com/Magd
 
 ### 5. Generating consensus sequence using VCFCons
 
-[VCFCons.py](https://github.com/Magdoll/CoSA/blob/master/vcf/VCFCons.py) accepts an input VCF and outputs a consensus sequence.
+[VCFCons.py](https://github.com/Magdoll/CoSA/blob/master/vcf/VCFCons.py) accepts an input VCF and outputs a consensus sequence. See [this figure](https://www.dropbox.com/s/zp6rld8mhtsm3ow/figures%20for%20VCFCons.png?dl=0) for a visual understanding of VCFCons.
 
 ```
 usage: VCFCons.py [-h] [--input_depth INPUT_DEPTH] [--input_vcf INPUT_VCF]
