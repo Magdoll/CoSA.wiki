@@ -23,7 +23,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 * CoSA - this repository. Follow the [install](https://github.com/Magdoll/CoSA/#install) directions.
 * [samtools](http://www.htslib.org/)
 * [bamtools](https://github.com/pezmaster31/bamtools)
-* [bcftools](http://samtools.github.io/bcftools/bcftools.html)
+* optional - [bcftools](http://samtools.github.io/bcftools/bcftools.html), if using *bcftools* for variant calling.
 
 
 
