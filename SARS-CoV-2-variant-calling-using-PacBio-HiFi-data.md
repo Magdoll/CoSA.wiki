@@ -62,7 +62,7 @@ ccs movie.subreads.bam ccs.bam
 
 ### 2. (if multiplexed) de-multiplex different patient samples
 
-Depending on how the samples were multiplexed, use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. The next few steps assume you are working on the CCS reads of a single patient sample.
+Depending on how the samples were multiplexed, use [lima](https://github.com/PacificBiosciences/barcoding) to demultiplex accordingly. Starting in <a href="#trim">step (3)</a>, you should be working on single patient samples as input.
 
 If you are using the M13 barcodes, for example, the [fasta sequences](https://github.com/Magdoll/CoSA/blob/master/data/Sequel_96_M13_Asymmetric.fasta) may look like this:
 
