@@ -35,6 +35,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 (3) <a href="#trim">Trim amplicon primers</a><br/>
 (4) <a href="#map">Variant calling using (a)bcftools, (b)DeepVariant, (c)pbaa</a><br/>
 (5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
+(6) <a href="#lineage">Assign lineages using Pangolin or Nextclade</a><br>/
 
 Misc useful tools:
 * <a href="#down">Downsampling reads per amplicon</a>
@@ -322,6 +323,26 @@ sample.vcfcons.vcf            # VCF file with low qual variants removed
 sample.vcfcons.fasta          # a single consensus sequence, useful for data submission 
 sample.vcfcons.frag.fasta     # consensus sequence broken up by 'N' regions, useful for mapping
 ```
+
+<a name="lineage"/>A
+
+### Assign lineages using Pangolin or Nextclade
+
+You can use [nextclade](https://github.com/nextstrain/nextclade) and [pangolin](https://github.com/cov-lineages/pangolin) to assign lineages to the SARS-CoV2 genomic sequences.
+ 
+They can be downloaded and installed in their own conda enviroment
+ 
+```
+# for nextclade
+%conda activate nextclade
+%nextclade -i inp.fasta -t output.tsv
+ 
+# for pangolin
+%conda activate pangolin
+%pangolin --outfil output_resport.csv  inp.fasta
+``` 
+ 
+It is important to regularly update both nextclade and pangolin since algorithm as well as the strain information are routinely updated.
 
 
 
