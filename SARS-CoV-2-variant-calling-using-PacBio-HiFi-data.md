@@ -8,7 +8,7 @@
 * [PyVCF](https://github.com/jamescasbon/PyVCF)
 * [mappy](https://anaconda.org/bioconda/mappy) and [panda](https://anaconda.org/anaconda/pandas) (if using [pbaa](https://github.com/PacificBiosciences/pbAA))
  
-We recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
+We recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily managing Python packages.
 
 ## PacBio Tool Prerequisites
 
