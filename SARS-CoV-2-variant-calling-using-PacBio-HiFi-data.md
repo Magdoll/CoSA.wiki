@@ -8,7 +8,7 @@
 * [PyVCF](https://github.com/jamescasbon/PyVCF)
 * [mappy](https://anaconda.org/bioconda/mappy) and [panda](https://anaconda.org/anaconda/pandas) (if using [pbaa](https://github.com/PacificBiosciences/pbAA))
  
-I recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
+We recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
 
 ## PacBio Tool Prerequisites
 
@@ -81,7 +81,7 @@ CTCTATATATCTCGTCCAGGAAACAGCTATGAC
 *NOTE:* please make sure in this (first) lima step, you are providing barcode sequences that include both the M13 universal sequence and the 16bp barcodes. DO NOT use the SARS-CoV-2 amplicon primer sequences in this step.
 
 
-The exact lima parameters may need to be adjusted, by currently we recommend:
+The exact lima parameters may need to be adjusted, currently we recommend:
 
 ```
 lima --num-threads 16 \
