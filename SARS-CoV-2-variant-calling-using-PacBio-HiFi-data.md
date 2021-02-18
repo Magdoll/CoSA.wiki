@@ -233,8 +233,15 @@ An example bash script for running VCFCons.py after running DeepVariant is [run_
 
 The guide reference for pbaa must be a non-overlapping portions of the ref genome where each amplicon is designed based upon. Since amplicons do overlap, you can pick a middle point between the amplicon intersection to define guides. It's ok if guides don't cover the whole amplicon - they are *guides* to place the input sequences. See the [Freed primer set-based pbaa guide reference](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_guide_for_pbaa.fasta) as an example.
 
+Make sure your guide has a fasta index by running the following command once:
 ```
-bamtools convert -format fastq -in sample.bam > sample.fastq
+samtools faidx sarscov2_guide_for_pbaa.fasta
+```
+
+We can now run pbaa. Note that unlike bcftools and DeepVariant, pbaa does not take an input aligned BAM file. Instead we convert the primer-trimmed (post-lima) BMA file into FASTQ format and run pbaa on it. We do, however, provide the original ref genome (`NC_045512.2.fasta`) after running pbaa through two scripts to convert the output into VCF.
+
+```
+bamtools convert -format fastq -in per_patient.primer_trimed.bam > sample.fastq
 samtools faidx sample.fastq
 
 pbaa cluster --min-cluster-read-count 2 --trim-ends 0 \
@@ -299,6 +306,8 @@ sample.vcf            # VCF output from one of the variant callers
 sample.bam.depth      # depth file of the input aligned to ref genome
 ```
 
+If your file names are a bit different for the depth and VCF file, use `--input_depth` and `--input_vcf` to specify it.
+
 You can get the depth file using `samtools depth`.
 
 For each position in the genome, VCFCons will output bases according to the following:
@@ -309,7 +318,7 @@ For each position in the genome, VCFCons will output bases according to the foll
 
 The output of VCFCons.py contains:
 ```
-sample.vcfcons.vcf    # VCF file with low qual variants removed
+sample.vcfcons.vcf            # VCF file with low qual variants removed
 sample.vcfcons.fasta          # a single consensus sequence, useful for data submission 
 sample.vcfcons.frag.fasta     # consensus sequence broken up by 'N' regions, useful for mapping
 ```
