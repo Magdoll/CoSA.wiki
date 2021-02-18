@@ -125,12 +125,12 @@ patient2
 
 Trimming away primers help with reducing false positive variant calls. 
 
-First, run lima to identify and trim the primers. The [ARTIV v3 primers](https://github.com/Magdoll/CoSA/blob/master/data/arctic_ncov_v3.primers.renamed_for_lima.fasta) are provided as an example.
+First, run lima to identify and trim the primers. The [Freed primers](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_primers.fasta) are provided as an example.
 
 
 ```
 lima -j 30 --split-bam-named \
-     --different [or --neighbors, see note below]\
+     --neighbors \
      --ccs \
      --min-score-lead 10 \
      --min-score 80
@@ -142,14 +142,14 @@ lima -j 30 --split-bam-named \
 Place the F/R primers adjacent in the primer fasta file and call lima with `--neighbors`. In this way, only valid amplicons (ex: 3F--3R) will be output. We've noticed non-valid amplicons (ex: 3F--10R) tend to be artifacts. To use `--neighbors`, your primer fasta must list F/R in adjacent manner like below:
 
 ```
->SARS2_A1F_31
+>SARSCoV_1200_1_LEFT
 ACCAACCAACTTTCGATCTCTTGT
->SARS2_A1R_2569
-GCTTCAACAGCTTCACTAGTAGGT
->SARS2_A2F_4295
-ACAGTGCTTAAAAAGTGTAAAAGTGCC
->SARS2_A2R_6847
-ACAGTATTCTTTGCTATAGTAGTCGGC
+>SARSCoV_1200_1_RIGHT
+GGTTGCATTCATTTGGTGACGC
+>SARSCoV_1200_10_LEFT
+TTTACCAGGAGTTTTCTGTGGTGT
+>SARSCoV_1200_10_RIGHT
+TGGGCCTCATAGCACATTGGTA
 ...
 ```
 
@@ -179,6 +179,8 @@ bcftools mpileup -f NC_045512.fa sample.bam | bcftools call -mv -Ov -o sample.vc
 
 *NOTE:* bcftools can produce low-quality/frequency variant calls. Use <a href="#consensus>VCFCons</a> in the next section to filter.
 
+An example bash script for running bcftools combined with VCFCons.py is [run_VCFCons_vcftools.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_bcftools.sh)
+
 
 #### 4(b). variant calling using DeepVariant
 
@@ -205,10 +207,16 @@ time singularity exec --bind $PWD,/scratch:/tmp,/usr/lib/locale/ \
 set +x
 ```
 
+
+An example bash script for running VCFCons.py after running DeepVariant is [run_VCFCons_deepvariant.sh](hhttps://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_deepvariant.sh)
+
+
 #### 4(c). variant calling using pbaa
 
-Support for pbaa to VCF output is coming soon.
+*pbaa* accepts an input fastq (which should be trimmed of amplicon primers) and a guide reference, and outputs a cluster sequence. We need additional scripts to convert the cluster sequence to VCF format so we can run VCFCons.py.
 
+
+An example bash script for running pbaa is [run_pbaa.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_pbaa.sh). After running this, you can follow up with VCFCons.py as shown in [run_VCFCons_pbaa.sh](https://github.com/Magdoll/CoSA/blob/master/vcf/run_VCFCons_pbaa.sh)
 
 <a name="consensus"/>
 
