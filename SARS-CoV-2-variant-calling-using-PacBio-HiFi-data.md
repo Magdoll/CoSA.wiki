@@ -92,7 +92,7 @@ lima --num-threads 16 \
      --min-score 80
 ```
 
-We recommend removing `--peek-guess` as this can cause issues in patient samples with low yield. Use `--min-score-lead` to help make sure the barcodes are truly called correctly – otherwise we will be mixing reads from different patient samples. Using `--min-score 80` and `--min-score-lead 10` means a bit of loss on the reads – but when we do assign them to a sample, it's confident about it.
+We recommend removing `--peek-guess` as this can cause issues in patient samples with low yield. Use `--min-score-lead 10 --min-score 80` to help make sure the barcodes are truly called correctly and reads are assigned to the right patient samples. 
 
 *If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0)
 
