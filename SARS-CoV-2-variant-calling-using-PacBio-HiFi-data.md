@@ -1,4 +1,4 @@
-**Last Updated**: 02/11/2020
+**Last Updated**: 02/17/2020
 
 
 ## Python Requirements
@@ -6,6 +6,7 @@
 * Python 3.7+
 * [BioPython](https://biopython.org/)
 * [PyVCF](https://github.com/jamescasbon/PyVCF)
+* [mappy](https://anaconda.org/bioconda/mappy) and [panda](https://anaconda.org/anaconda/pandas) (if using [pbaa](https://github.com/PacificBiosciences/pbAA))
  
 I recommend looking into [Anaconda](https://www.anaconda.com/products/individual) for easily manage Python packages.
 
@@ -13,7 +14,7 @@ I recommend looking into [Anaconda](https://www.anaconda.com/products/individual
 
 * [ccs](https://github.com/PacificBiosciences/ccs)
 * [lima](https://github.com/PacificBiosciences/barcoding)
-* pbaa support coming soon
+* optional - [pbaa](https://github.com/PacificBiosciences/pbAA) if using *pbaa* for variant calling
 
 These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
 
