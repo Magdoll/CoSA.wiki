@@ -32,7 +32,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 
 (1) <a href="#ccs">Generate CCS data</a><br/>
 (2) <a href="#demux">(if multiplexed) de-multiplex different patient samples</a><br/>
-(3) <a href="#trim">Trim primers</a><br/>
+(3) <a href="#trim">Trim amplicon primers</a><br/>
 (4) <a href="#map">Variant calling</a><br/>
 (5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
 
@@ -131,11 +131,11 @@ After this step, everything should be analyzed on a per-patient sample basis.
 
 <a name="trim"/>
 
-### 3. Trim primers
+### 3. Trim amplicon primers
 
-Trimming away primers help with reducing false positive variant calls. 
+Trimming away amplicon primers help with reducing false positive variant calls. 
 
-First, run lima to identify and trim the primers. The [Freed primers](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_primers.fasta) are provided as an example.
+First, run lima to identify and trim the amplicon primers. If you had a multiplexed patient sample, this would be your second time running lima - but you are now running lima on a per-patient-sample basis, where reads have been stripped of barcodes including the M13 universal sequence. The [Freed primers](https://github.com/Magdoll/CoSA/blob/master/data/sarscov2_primers.fasta) are provided as an amplicon primer fasta example.
 
 
 ```
