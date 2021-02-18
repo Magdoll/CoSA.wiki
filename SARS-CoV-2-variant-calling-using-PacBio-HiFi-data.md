@@ -55,6 +55,9 @@ Misc useful tools:
 ccs movie.subreads.bam ccs.bam
 ```
 
+*If using SMRTLink:*  Run "Circular Consensus Sequencing (CCS)" application. The output file is `<movie>.hifi_reads.bam`.
+
+
 <a name="demux"/>
 
 ### 2. (if multiplexed) de-multiplex different patient samples
@@ -75,7 +78,10 @@ TATATGCTCTGTGTGACAGGAAACAGCTATGAC
 CTCTATATATCTCGTCCAGGAAACAGCTATGAC
 ```
 
-The exact lima parameters may need to be adjusted, by currently we are using:
+*NOTE:* please make sure in this (first) lima step, you are providing barcode sequences that include both the M13 universal sequence and the 16bp barcodes. DO NOT use the SARS-CoV-2 amplicon primer sequences in this step.
+
+
+The exact lima parameters may need to be adjusted, by currently we recommend:
 
 ```
 lima --num-threads 16 \
@@ -86,7 +92,9 @@ lima --num-threads 16 \
      --min-score 80
 ```
 
-We recommend removing `--peek-guess`. Use min score lead to help make sure the barcodes are truly called correctly – otherwise we will be mixing reads from different patient samples. Using `--min-score 80` and `--min-score-lead 10` means a bit of loss on the reads – but when we do assign them to a sample, it's confident about it.
+We recommend removing `--peek-guess` as this can cause issues in patient samples with low yield. Use `--min-score-lead` to help make sure the barcodes are truly called correctly – otherwise we will be mixing reads from different patient samples. Using `--min-score 80` and `--min-score-lead 10` means a bit of loss on the reads – but when we do assign them to a sample, it's confident about it.
+
+*If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0)
 
 After running lima to demultiplex the barcodes, you may end up with *multiple F/R barcode pairs relating to a single patient*. To make these demux ccs bam files into separate directories by patient, make a tab-delimited, sample metadata file `sample_barcodes.metadata.txt` like this:
 
