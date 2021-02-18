@@ -14,7 +14,7 @@ I recommend looking into [Anaconda](https://www.anaconda.com/products/individual
 
 * [ccs](https://github.com/PacificBiosciences/ccs)
 * [lima](https://github.com/PacificBiosciences/barcoding)
-* optional - [pbaa](https://github.com/PacificBiosciences/pbAA) if using *pbaa* for variant calling
+* optional - [pbaa](https://github.com/PacificBiosciences/pbAA) if using *pbaa* for variant calling. 
 
 These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.com/products-and-services/analytical-software/) or [pbbioconda](https://github.com/pacificbiosciences/pbbioconda)
 
