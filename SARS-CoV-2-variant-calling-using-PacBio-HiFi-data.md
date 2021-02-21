@@ -146,7 +146,9 @@ lima -j 30 \
      --ccs \
      --min-score-lead 10 \
      --min-score 80
-     demux.bam amplicon_primers.fasta output.bam
+     <demux.bam or ccs.fofn, etc> \
+     amplicon_primers.fasta \
+     output.bam
 ```
 
 #### Option 1. Use --neighbors to indicate distinct F/R primer pairs that are not re-used
