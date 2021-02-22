@@ -1,4 +1,4 @@
-**Last Updated**: 02/20/2020
+**Last Updated**: 02/21/2020
 
 
 ## Python Requirements
@@ -192,7 +192,11 @@ There are several options for variant calling. All of them will produce a VCF fi
 To produce the input BAM file, use the output from the previous step, which is a per-patient, primer-trimmed CCS BAM file.
 
 ```
-pbmm2 align --sort --preset HiFi NC_045512.fa per_patient.primer_trimed.bam > sample.aligned.bam
+
+minimap2 -a NC_045512.fa per_patient.primer_trimed.fasta > sample.aligned.sam
+samtools view -bS sample.aligned.sam | samtools sort > sample.aligned.bam
+samtools index sample.aligned.bam
+
 samtools mpileup --min-BQ 1 -f NC_045512.fa -s sample.aligned.bam > sample.aligned.bam.mpileup
 bcftools mpileup -f NC_045512.fa sample.aligned.bam | bcftools call -mv -Ov -o sample.vcf
 ```
