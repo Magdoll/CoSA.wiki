@@ -192,8 +192,8 @@ There are several options for variant calling. All of them will produce a VCF fi
 To produce the input BAM file, use the output from the previous step, which is a per-patient, primer-trimmed CCS BAM file.
 
 ```
-bamtools convert -format fasta -in per_patient.primer_trimmed.bam > per_patient.primer_trimmed.fasta
-minimap2 -a NC_045512.fa per_patient.primer_trimmed.fasta > sample.aligned.sam
+bamtools convert -format fastq -in per_patient.primer_trimmed.bam > per_patient.primer_trimmed.fastq
+minimap2 -a NC_045512.fa per_patient.primer_trimmed.fastq > sample.aligned.sam
 samtools view -bS sample.aligned.sam | samtools sort > sample.aligned.bam
 samtools index sample.aligned.bam
 
