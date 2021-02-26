@@ -1,4 +1,4 @@
-**Last Updated**: 02/25/2020
+**Last Updated**: 02/26/2020
 
 
 ## Python Requirements
@@ -35,7 +35,8 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 (3) <a href="#trim">Trim amplicon primers</a><br/>
 (4) <a href="#map">Variant calling using (a)bcftools, (b)DeepVariant, (c)pbaa</a><br/>
 (5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
-(6) <a href="#lineage">Assign lineages using Pangolin or Nextclade</a><br>
+(6) <a href="#diff">Expected differences if using SMRTLink vs pbbioconda, and other tool versions</a>
+(7) <a href="#lineage">Assign lineages using Pangolin or Nextclade</a><br>
 
 Misc useful tools:
 * <a href="#down">Downsampling reads per amplicon</a>
@@ -293,7 +294,7 @@ optional arguments:
   -h, --help            show this help message and exit
   --input_depth INPUT_DEPTH
                         (optional) Input depth file, if not given, then
-                        <prefix>.bam.depth is expected.
+                        <prefix>.aligned.bam.depth is expected.
   --input_vcf INPUT_VCF
                         (optional) Input VCF file, if not given, then
                         <prefix>.VCF is expected.
@@ -311,7 +312,7 @@ optional arguments:
 If you run with the command `VCFCons.py NC_045512.fa sample`, it expect to see the following files:
 ```
 sample.vcf            # VCF output from one of the variant callers
-sample.bam.depth      # depth file of the input aligned to ref genome
+sample.aligned.bam.depth      # depth file of the input aligned to ref genome
 ```
 
 If your file names are a bit different for the depth and VCF file, use `--input_depth` and `--input_vcf` to specify it.
@@ -330,6 +331,17 @@ sample.vcfcons.vcf            # VCF file with low qual variants removed
 sample.vcfcons.fasta          # a single consensus sequence, useful for data submission 
 sample.vcfcons.frag.fasta     # consensus sequence broken up by 'N' regions, useful for mapping
 ```
+
+<a name="diff"/>
+
+### Expected differences if using SMRTLink vs pbbioconda, and other tool versions
+
+Below documents observed differences and how they may affect the results:
+
+#### Using pbbioconda lima vs SMRT Link Demultiplex Barcodes
+
+The SMRTLink version of lima (through "Demultiplex Barcodes") does an extra step of using the list of provided barcode-to-sample information and as such, results from running SL Demultiplex Barcodes will differ slightly from running the pbbioconda lima. We observe minor differences that may result in gain or less of variant calls in low coverage regions where read coverage is near the cutoff threshold used by VCFCons.py via the `--min_coverage` parameter.
+
 
 <a name="lineage"/>
 
