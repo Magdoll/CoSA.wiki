@@ -338,11 +338,6 @@ sample.vcfcons.frag.fasta     # consensus sequence broken up by 'N' regions, use
 
 Below documents observed differences and how they may affect the results:
 
-#### Using pbbioconda lima vs SMRT Link Demultiplex Barcodes
-
-The SMRTLink version of lima (through "Demultiplex Barcodes") does an extra step of using the list of provided barcode-to-sample information and as such, results from running SL Demultiplex Barcodes will differ slightly from running the pbbioconda lima. We observe minor differences that may result in gain or less of variant calls in low coverage regions where read coverage is near the cutoff threshold used by VCFCons.py via the `--min_coverage` parameter.
-
-
 #### Using minimap2 vs pbmm2 to map reads to the genome
 
 If using pbmm2 for alignment, we recommend using the parameter set:
