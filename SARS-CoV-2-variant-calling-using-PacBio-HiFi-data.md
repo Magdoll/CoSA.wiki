@@ -356,6 +356,22 @@ CCS or HiFi : -k 19 -w 10 -u -o 5 -O 56 -e 4 -E 1 -A 2 -B 5 -z 400 -Z 50  -r 200
 As such, using minimap2 vs pbmm2 can result in different variant calls (if using bcftools, DeepVariant, Freebayes, or anything that uses an aligned BAM to call variants). It can also result in difference of low covered bases being presented as "N"s instead of REF/ALT bases. 
 
 
+#### Tool versions to note
+
+The following tools can have different versions between SMRTLink, pbbioconda, and your own installs. As such, they can be expected to produce slightly different results.
+
+```
+lima          // for demultiplexing barcodes and amplicon primers
+minimap2      // for mapping reads to the genome
+pbmm2         // for mapping reads to the genome
+samtools      // for creating aligned BAM depth file to generate 'N', REF, or ALT bases on VCFCons consensus
+bcftools      // for variant calling
+DeepVariant   // for variant calling
+pbaa          // for variant calling
+```
+
+
+
 <a name="lineage"/>
 
 ## Assign lineages using Pangolin or Nextclade
