@@ -1,4 +1,4 @@
-**Last Updated**: 02/21/2020
+**Last Updated**: 02/25/2020
 
 
 ## Python Requirements
@@ -126,7 +126,7 @@ patient2
 └── demux.bam (or demux.fofn)
 ```
 
-*If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0). As part of running the SMRTLink application, you will be asked to provide a barcode-to-sample assignment via the `Assign Bio Sample Names to Barcodes` field, so you do not need to run CoSA script `combine_demux_by_patient.py`. See [File Download screenshot example](https://www.dropbox.com/s/vh6px57w9hg4ejt/SL_Demux_FileDownload.png?dl=0).
+*If using SMRTLink:*  Run "Demultiplex Barcodes" application. Set `Minimum Barcode Score in Output BAM` and `Minimum Barcode Score of Output Datasets (XML)` both to 80, which is different from the default. See [Advanced Options screenshot example](https://www.dropbox.com/s/8temu7q1ufuwntx/Screen%20Shot%202021-02-18%20at%205.36.26%20AM.png?dl=0). As part of running the SMRTLink application, you will be asked to provide a barcode-to-sample assignment via the `Assign Bio Sample Names to Barcodes` field, so you do not need to run CoSA script `combine_demux_by_patient.py`. See [File Download screenshot example](https://www.dropbox.com/s/vh6px57w9hg4ejt/SL_Demux_FileDownload.png?dl=0). Note that there will be minor differences in the lima yield between bioconda version and Demux through SMRTLink.
 
 After this step, everything should be analyzed on a per-patient sample basis.
 
