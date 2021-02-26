@@ -363,6 +363,7 @@ The following tools can have different versions depending on when you last insta
 ```
 pbmm2         // PacBio tool, for mapping reads to the genome
 lima          // PacBio tool, for demultiplexing barcodes and amplicon primers
+pbaa          // PacBio tool, for variant calling
 minimap2      // for mapping reads to the genome
 samtools      // for creating aligned BAM depth file to generate 'N', REF, or ALT bases on VCFCons consensus
 bcftools      // for variant calling
