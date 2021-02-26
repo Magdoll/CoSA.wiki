@@ -345,7 +345,7 @@ The SMRTLink version of lima (through "Demultiplex Barcodes") does an extra step
 
 <a name="lineage"/>
 
-### Assign lineages using Pangolin or Nextclade
+## Assign lineages using Pangolin or Nextclade
 
 You can use [nextclade](https://github.com/nextstrain/nextclade) and [pangolin](https://github.com/cov-lineages/pangolin) to assign lineages to the SARS-CoV2 genomic sequences.
  
