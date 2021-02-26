@@ -358,16 +358,15 @@ As such, using minimap2 vs pbmm2 can result in different variant calls (if using
 
 #### Tool versions to note
 
-The following tools can have different versions between SMRTLink, pbbioconda, and your own installs. As such, they can be expected to produce slightly different results.
+The following tools can have different versions depending on when you last installed/updated them. As such, they can be expected to produce slightly different results.
 
 ```
-lima          // for demultiplexing barcodes and amplicon primers
+pbmm2         // PacBio tool, for mapping reads to the genome
+lima          // PacBio tool, for demultiplexing barcodes and amplicon primers
 minimap2      // for mapping reads to the genome
-pbmm2         // for mapping reads to the genome
 samtools      // for creating aligned BAM depth file to generate 'N', REF, or ALT bases on VCFCons consensus
 bcftools      // for variant calling
 DeepVariant   // for variant calling
-pbaa          // for variant calling
 ```
 
 
