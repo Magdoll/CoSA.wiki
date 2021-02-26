@@ -35,7 +35,7 @@ These PacBio tools can be obtained either through [SMRTLink](https://www.pacb.co
 (3) <a href="#trim">Trim amplicon primers</a><br/>
 (4) <a href="#map">Variant calling using (a)bcftools, (b)DeepVariant, (c)pbaa</a><br/>
 (5) <a href="#consensus">Generating consensus sequence using VCFCons</a><br/>
-(6) <a href="#diff">Expected differences if using SMRTLink vs pbbioconda, and other tool versions</a>
+(6) <a href="#diff">Expected differences if using SMRTLink vs pbbioconda, and other tool versions</a><br/>
 (7) <a href="#lineage">Assign lineages using Pangolin or Nextclade</a><br>
 
 Misc useful tools:
