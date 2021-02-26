@@ -343,6 +343,24 @@ Below documents observed differences and how they may affect the results:
 The SMRTLink version of lima (through "Demultiplex Barcodes") does an extra step of using the list of provided barcode-to-sample information and as such, results from running SL Demultiplex Barcodes will differ slightly from running the pbbioconda lima. We observe minor differences that may result in gain or less of variant calls in low coverage regions where read coverage is near the cutoff threshold used by VCFCons.py via the `--min_coverage` parameter.
 
 
+#### Using minimap2 vs pbmm2 to map reads to the genome
+
+If using pbmm2 for alignment, we recommend using the parameter set:
+
+```
+pbmm2 align --sort --preset HIFI NC_045512.2.fasta \
+      per_patient.primer_trimmed.fastq > sample.aligned.bam
+```
+
+The `--preset HIFI` uses a particular set of parameters different from minimap2 default:
+
+```
+CCS or HiFi : -k 19 -w 10 -u -o 5 -O 56 -e 4 -E 1 -A 2 -B 5 -z 400 -Z 50  -r 2000   -L 0.5 -g 5000
+```
+
+As such, using minimap2 vs pbmm2 can result in different variant calls (if using bcftools, DeepVariant, Freebayes, or anything that uses an aligned BAM to call variants). It can also result in difference of low covered bases being presented as "N"s instead of REF/ALT bases. 
+
+
 <a name="lineage"/>
 
 ## Assign lineages using Pangolin or Nextclade
