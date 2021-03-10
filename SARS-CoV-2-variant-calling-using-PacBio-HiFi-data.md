@@ -1,4 +1,4 @@
-**Last Updated**: 02/26/2020
+**Last Updated**: 03/10/2020
 
 
 ## Python Requirements
@@ -146,7 +146,8 @@ lima -j 30 \
      --neighbors \
      --ccs \
      --min-score-lead 10 \
-     --min-score 80
+     --min-score 80 \
+     --window-size-multi 1.1 \
      <demux.bam or ccs.fofn, etc> \
      amplicon_primers.fasta \
      output.bam
